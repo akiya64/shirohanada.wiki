@@ -30,8 +30,9 @@ get_query_var()にてCategory_IDをダッシュボードでも取得する必要
 ## add_actionの挙動
 WP_QUERYはテンプレート表示用なので、ダッシュボードでは何も取得できない。
 add_actionはフィルターに応じた引数を渡す仕様となっている。
-[Plugin API/Action Reference/edit category form](https://codex.wordpress.org/Plugin_API/Action_Reference/edit_category_form)
-edit_category_form フィルターは、Tagオブジェクトを渡す。
+[Plugin API/Action Reference/edit category form](https://codex.wordpress.org/Plugin_API/Action_Reference/edit_category_form) これがサンプルで紹介されていたが、4.7現在で非推奨。  
+[taxonomy_edit_form_fields](https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/)  
+現行はこちら。taxonomyは'category'を指定する。
 
 ```
 WP_Term Object (
@@ -46,7 +47,9 @@ WP_Term Object (
     [count] => 15 
     [filter] => edit
 )
+```
 
+[taxonomy_edit_form_fields](https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/)
 
 ## カスタムフィールドへの格納方法
 辞書配列にして1レコードでまとめたい。
