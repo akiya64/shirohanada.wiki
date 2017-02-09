@@ -24,13 +24,13 @@
 ただし、カテゴリーごとのフラグをセットできていない。
 ダッシュボードでのカテゴリーIDを取得できていないため。
 
-[クエリ概要](https://wpdocs.osdn.jp/%E3%82%AF%E3%82%A8%E3%83%AA%E6%A6%82%E8%A6%81)  
-```get_query_var()```にてCategory_IDをダッシュボードでも取得する必要がある。
+```get_query_var()``` にてCategory_IDをダッシュボードでも取得する必要がある。[クエリ概要](https://wpdocs.osdn.jp/%E3%82%AF%E3%82%A8%E3%83%AA%E6%A6%82%E8%A6%81)
 
-## add_actionの挙動
+## カテゴリー編集画面でのカスタムフィールド取得
+
 WP_QUERYはテンプレート表示用なので、ダッシュボードでは何も取得できない。
 
-```add_action```はフィルターに応じた引数を渡す仕様となっているので、```add_action```で呼び出したときの引数からカテゴリーIDは取り出せる。
+```add_action``` はフィルターに応じた引数を渡す仕様となっているので、```add_action```で呼び出したときの引数からカテゴリーIDは取り出せる。
 
 [Plugin API/Action Reference/edit category form](https://codex.wordpress.org/Plugin_API/Action_Reference/edit_category_form) これがサンプルで紹介されていたが、4.7現在で非推奨。  
 [taxonomy_edit_form_fields](https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/) 現行はこちら。taxonomyは'category'を指定する。
@@ -52,7 +52,10 @@ WP_Term Object (
 )
 ```
 
-## カスタムフィールドへの格納方法
+## カスタムフィールドへの格納
+
+フックするアクションは [edited_$taxonomy](https://codex.wordpress.org/Plugin_API/Action_Reference/edited_$taxonomy)
+
 辞書配列にして1レコードでまとめたい。
-[http://qiita.com/kouichi_hoshi/items/20e9dbdda5107c8a8f3d]
+[http://qiita.com/kouichi_hoshi/items/20e9dbdda5107c8a8f3d](http://qiita.com/kouichi_hoshi/items/20e9dbdda5107c8a8f3d)
 テンプレートファイルでの取り出し時も
