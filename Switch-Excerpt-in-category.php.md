@@ -19,21 +19,23 @@
 
 ## テストベッドで試行したこと
 
-get_option / update_optionにてカスタムフィールドの保存と取得はできた。
+```get_option``` / ```update_option```にてカスタムフィールドの保存と取得はできた。
 
 ただし、カテゴリーごとのフラグをセットできていない。
 ダッシュボードでのカテゴリーIDを取得できていないため。
 
 [クエリ概要](https://wpdocs.osdn.jp/%E3%82%AF%E3%82%A8%E3%83%AA%E6%A6%82%E8%A6%81)  
-get_query_var()にてCategory_IDをダッシュボードでも取得する必要がある。
+```get_query_var()```にてCategory_IDをダッシュボードでも取得する必要がある。
 
 ## add_actionの挙動
 WP_QUERYはテンプレート表示用なので、ダッシュボードでは何も取得できない。
-add_actionはフィルターに応じた引数を渡す仕様となっている。
-[Plugin API/Action Reference/edit category form](https://codex.wordpress.org/Plugin_API/Action_Reference/edit_category_form) これがサンプルで紹介されていたが、4.7現在で非推奨。  
-[taxonomy_edit_form_fields](https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/)  
-現行はこちら。taxonomyは'category'を指定する。
 
+```add_action```はフィルターに応じた引数を渡す仕様となっているので、```add_action```で呼び出したときの引数からカテゴリーIDは取り出せる。
+
+[Plugin API/Action Reference/edit category form](https://codex.wordpress.org/Plugin_API/Action_Reference/edit_category_form) これがサンプルで紹介されていたが、4.7現在で非推奨。  
+[taxonomy_edit_form_fields](https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/) 現行はこちら。taxonomyは'category'を指定する。
+
+引数の```$tag```の内容
 ```
 WP_Term Object (
     [term_id] => 253 
@@ -48,8 +50,6 @@ WP_Term Object (
     [filter] => edit
 )
 ```
-
-[taxonomy_edit_form_fields](https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/)
 
 ## カスタムフィールドへの格納方法
 辞書配列にして1レコードでまとめたい。
