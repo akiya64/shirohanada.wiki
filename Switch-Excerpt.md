@@ -1,6 +1,23 @@
+# 抜粋表示切り替え機能
+指定したカテゴリーテンプレートでは抜粋を表示するようにしたい。
+子テーマに develop-category.phpを用意して、developカテゴリーのみ抜粋表示を実現した。
+これを、Shirohanadaの機能として実装したい。
+
+副次的に、初期構想の「画像のみ表示するカテゴリーテンプレート」に近いことが実現する。
+画像が主のカテゴリー（Photo,Illust)で全文表示とすると、画像だけがずらずらっと並ぶ。
+他で抜粋にすると記事がカードのようになる。
+
+## 実装内容
+
+ダッシュボードからカテゴリーごとに抜粋表示フラグを設定し、カスタムフィールドに保存。
+カテゴリー表示の時は、カスタムフィールドのフラグを取得して、全文表示・抜粋表示を切り替える。
+
+参考：
 [カテゴリーにExtraFieldsを付与する en](https://en.bainternet.info/wordpress-category-extra-fields/)  
 [「続きを読む」のカスタマイズ](https://wpdocs.osdn.jp/%E3%80%8C%E7%B6%9A%E3%81%8D%E3%82%92%E8%AA%AD%E3%82%80%E3%80%8D%E3%81%AE%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA)  
 [WordPressのカテゴリーにカスタムフィールドを追加する](http://www.webopixel.net/wordpress/436.html)  
+
+## テストベッドで試行したこと
 
 get_option / update_optionにてカスタムフィールドの保存と取得はできた。
 
@@ -9,3 +26,29 @@ get_option / update_optionにてカスタムフィールドの保存と取得は
 
 [クエリ概要](https://wpdocs.osdn.jp/%E3%82%AF%E3%82%A8%E3%83%AA%E6%A6%82%E8%A6%81)  
 get_query_var()にてCategory_IDをダッシュボードでも取得する必要がある。
+
+## add_actionの挙動
+WP_QUERYはテンプレート表示用なので、ダッシュボードでは何も取得できない。
+add_actionはフィルターに応じた引数を渡す仕様となっている。
+[Plugin API/Action Reference/edit category form](https://codex.wordpress.org/Plugin_API/Action_Reference/edit_category_form)
+edit_category_form フィルターは、Tagオブジェクトを渡す。
+
+```
+WP_Term Object (
+    [term_id] => 253 
+    [name] => Develop
+    [slug] => develop
+    [term_group] => 0
+    [term_taxonomy_id] => 254
+    [taxonomy] => category
+    [description] => 
+    [parent] => 0 
+    [count] => 15 
+    [filter] => edit
+)
+
+
+## カスタムフィールドへの格納方法
+辞書配列にして1レコードでまとめたい。
+[http://qiita.com/kouichi_hoshi/items/20e9dbdda5107c8a8f3d]
+テンプレートファイルでの取り出し時も
