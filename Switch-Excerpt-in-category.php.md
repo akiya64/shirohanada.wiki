@@ -12,14 +12,14 @@
 ダッシュボードからカテゴリーごとに抜粋表示フラグを設定し、カスタムフィールドに保存。
 カテゴリー表示の時は、カスタムフィールドのフラグを取得して、全文表示・抜粋表示を切り替える。
 
-参考：
+参考：  
 [カテゴリーにExtraFieldsを付与する en](https://en.bainternet.info/wordpress-category-extra-fields/)  
 [「続きを読む」のカスタマイズ](https://wpdocs.osdn.jp/%E3%80%8C%E7%B6%9A%E3%81%8D%E3%82%92%E8%AA%AD%E3%82%80%E3%80%8D%E3%81%AE%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA)  
 [WordPressのカテゴリーにカスタムフィールドを追加する](http://www.webopixel.net/wordpress/436.html)  
 
 ## テストベッドで試行したこと
 
-```get_option``` / ```update_option```にてカスタムフィールドの保存と取得はできた。
+```get_option``` / ```update_option``` にてカスタムフィールドの保存と取得はできた。
 
 ただし、カテゴリーごとのフラグをセットできていない。
 ダッシュボードでのカテゴリーIDを取得できていないため。
@@ -36,6 +36,7 @@ WP_QUERYはテンプレート表示用なので、ダッシュボードでは何
 [taxonomy_edit_form_fields](https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/) 現行はこちら。taxonomyは'category'を指定する。
 
 引数の```$tag```の内容
+
 ```
 WP_Term Object (
     [term_id] => 253 
