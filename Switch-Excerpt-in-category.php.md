@@ -58,4 +58,17 @@ WP_Term Object (
 
 辞書配列にして1レコードでまとめたい。
 [http://qiita.com/kouichi_hoshi/items/20e9dbdda5107c8a8f3d](http://qiita.com/kouichi_hoshi/items/20e9dbdda5107c8a8f3d)
-テンプレートファイルでの取り出し時も
+
+カスタムフィールドを使う必要はなかった。
+
+## Validation
+CodeSnifferにてValidationのエラー。
+ルールセット「WordPressCodingStandard」開発者による解決策
+[Fixing errors for input data](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Fixing-errors-for-input-data)
+
+### Nonceの実装
+フォームにWordPressからトークンを発行させて、トークンで認証を取ることで、不正投稿を防ぐNonceという仕組みがある。
+[WordPress Nonce](https://wpdocs.osdn.jp/WordPress_Nonce)
+
+カテゴリーの編集時に ```_nonce``` トークンが発行されるが、Verify時のキーが分からない。
+``` show_excerpt_nonce ``` を別途発行して認証することとした。
