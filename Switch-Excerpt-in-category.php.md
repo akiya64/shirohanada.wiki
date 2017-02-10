@@ -61,14 +61,20 @@ WP_Term Object (
 
 カスタムフィールドを使う必要はなかった。
 
+wp_optionテーブルに twentytwelve_theme_modとかあるので、テーマごとにカスタマイズ用の値を保存しておくレコードがある模様。  
+ありました、theme_modとして、WordPress2.0からある。
+
+［テーマカスタムAPI］(http://wpdocs.osdn.jp/%E3%83%86%E3%83%BC%E3%83%9E%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA_API)
+キーを指定すればget_theme_mod / set_theme_mod で簡単にget/setできました。
+
 ## Validation
-CodeSnifferにてValidationのエラー。
-ルールセット「WordPressCodingStandard」開発者による解決策
+CodeSnifferにてValidationのエラー。  
+ルールセット「WordPressCodingStandard」開発者による解決策  
 [Fixing errors for input data](https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki/Fixing-errors-for-input-data)
 
 ### Nonceの実装
-フォームにWordPressからトークンを発行させて、トークンで認証を取ることで、不正投稿を防ぐNonceという仕組みがある。
-[WordPress Nonce](https://wpdocs.osdn.jp/WordPress_Nonce)
+フォームにWordPressからトークンを発行させて、トークンで認証を取ることで、不正投稿を防ぐNonceという仕組みがある。  
+[WordPress Nonce](https://wpdocs.osdn.jp/WordPress_Nonce)  
 
-カテゴリーの編集時に ```_nonce``` トークンが発行されるが、Verify時のキーが分からない。
+カテゴリーの編集時に ```_nonce``` トークンが発行されるが、Verify時のキーが分からない。  
 ``` show_excerpt_nonce ``` を別途発行して認証することとした。
